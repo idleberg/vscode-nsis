@@ -22,7 +22,7 @@
 		"publish:vsce": "vsce publish --githubBranch main --no-dependencies --allow-package-env-file --allow-package-all-secrets",
 		"start": "npm run build -- --watch",
 		"test": "node scripts/check-migrations.mts",
-		"vscode:prepublish": "npm run build"
+		"vscode:prepublish": "node scripts/check-server.mts && npm run build"
 	},
 	"keywords": [
 		"nsis",
