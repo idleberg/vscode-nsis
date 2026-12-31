@@ -9,7 +9,7 @@
 		"name": "Jan T. Sott",
 		"url": "http://github.com/idleberg"
 	},
-	"nsisLspVersion": "0.5.9",
+	"nsisLspVersion": "0.6.0",
 	"scripts": {
 		"build": "tsdown && node scripts/check-bundle.mts",
 		"compile": "npm run build",
@@ -57,11 +57,11 @@
 		"@commitlint/config-conventional": "^21.3.0",
 		"@idleberg/configs": "^0.4.6",
 		"@nsis/textmate": "^0.1.4",
-		"@types/node": "^26.6.11",
-		"@types/vscode": "1.146.0",
+		"@types/node": "^26.6.12",
+		"@types/vscode": "1.100.0",
 		"@vscode/vsce": "^4.1.1",
-		"ovsx": "^1.4.0",
-		"tsdown": "^0.23.8",
+		"ovsx": "^1.5.0",
+		"tsdown": "^0.23.13",
 		"typescript": "^6.0.3"
 	},
 	"activationEvents": [],
