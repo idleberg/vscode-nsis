@@ -30,7 +30,7 @@ const bundle = readFileSync(join(root, pkg.main), 'utf8');
  * CJS output has no `import` statements — so all four are always checked.
  */
 const PATTERNS = [
-	/\bfrom\s*["'`]([^"'`]+)["'`]/g, // import … from "x", export … from "x"
+	/\b(?:import|export)\b[^"'`;()]*\bfrom\s*["'`]([^"'`]+)["'`]/g, // import … from "x", export … from "x"
 	/\bimport\s*\(\s*["'`]([^"'`]+)["'`]\s*\)/g, // import("x")
 	// Anchored to a statement boundary: unanchored, this matches the word
 	// `import` inside minified string constants, of which the LSP protocol has

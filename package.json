@@ -50,7 +50,7 @@
 	"dependencies": {
 		"@nsis/nlf": "^0.14.2",
 		"makensis": "3.0.6",
-		"vscode-languageclient": "^10.1.1"
+		"vscode-languageclient": "^12.0.0"
 	},
 	"devDependencies": {
 		"@commitlint/cli": "^21.3.0",
