@@ -4,15 +4,20 @@
  * Guards against packaging a stale language server: `server/` is not tracked,
  * so bumping `nsisLspVersion` leaves the previously fetched binary in place.
  *
- * A missing binary is fine, that is the server-less build. So is one that this
- * machine cannot execute, because the release workflow packages every target on
- * Linux, right after fetching the pinned version.
+ * A missing binary is fine, that is the server-less build. CI is exempt: it
+ * fetches the pinned version right before packaging, and mostly for platforms
+ * it cannot execute.
  */
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+if (process.env.CI) {
+	console.log('SKIP: CI packages the server version it has just fetched');
+	process.exit(0);
+}
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { nsisLspVersion } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
@@ -34,6 +39,9 @@ for (const binary of binaries) {
 	} catch (error) {
 		// Only a failure to spawn means a foreign binary, one that ran and then
 		// failed is broken.
+		// ponytail: holds on macOS. Linux hands a foreign binary to
+		// `/bin/sh` instead, so cross-packaging on a Linux desktop fails here. Have
+		// fetch-server record the version it fetched if that is ever needed.
 		if (!(error as NodeJS.ErrnoException).syscall?.startsWith('spawn')) {
 			throw error;
 		}
