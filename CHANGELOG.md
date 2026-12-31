@@ -1,3 +1,8 @@
+# v6.1.4 [#](https://github.com/idleberg/vscode-nsis/releases/tag/v6.1.4)
+
+- update `nsis-lsp` to v0.6.0
+- update devDependencies
+
 # v6.1.3 [#](https://github.com/idleberg/vscode-nsis/releases/tag/v6.1.3)
 
 - update `nsis-lsp` to v0.5.8
