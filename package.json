@@ -2,7 +2,7 @@
 	"name": "nsis",
 	"displayName": "NSIS",
 	"description": "Language intelligence for Nullsoft Scriptable Install System (NSIS), powered by nsis-lsp",
-	"version": "6.1.4",
+	"version": "6.1.6",
 	"publisher": "idleberg",
 	"license": "Apache-2.0",
 	"author": {
