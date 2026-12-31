@@ -1,3 +1,7 @@
+# v6.1.5 [#](https://github.com/idleberg/vscode-nsis/releases/tag/v6.1.5)
+
+- `v6.1.4` was accidentally released as a universial extension, this releases fixes that
+
 # v6.1.4 [#](https://github.com/idleberg/vscode-nsis/releases/tag/v6.1.4)
 
 - fix: restart server after a failed start or shutdown
