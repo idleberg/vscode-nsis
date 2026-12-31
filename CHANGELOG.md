@@ -1,6 +1,6 @@
 # v6.1.4 [#](https://github.com/idleberg/vscode-nsis/releases/tag/v6.1.4)
 
-- update `nsis-lsp` to v0.6.0
+- fix: restart server after a failed start or shutdown
 - update devDependencies
 
 # v6.1.3 [#](https://github.com/idleberg/vscode-nsis/releases/tag/v6.1.3)
