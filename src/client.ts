@@ -1,3 +1,4 @@
+import { setTimeout } from 'node:timers/promises';
 import { commands, type ExtensionContext, type LogOutputChannel, window, workspace } from 'vscode';
 import {
 	DidChangeConfigurationNotification,
@@ -5,6 +6,7 @@ import {
 	type LanguageClientOptions,
 	RevealOutputChannelOn,
 	type ServerOptions,
+	State,
 } from 'vscode-languageclient/node';
 import { resolveServer, type ServerBinary } from './server.ts';
 
@@ -64,6 +66,11 @@ export async function startClient(context: ExtensionContext): Promise<void> {
 	await client.start();
 }
 
+/**
+ * Never rejects, so that a client which failed to start or to shut down cannot
+ * keep `restartClient` from starting a new one. The server process is
+ * terminated by the client in either case.
+ */
 export async function stopClient(): Promise<void> {
 	if (!client) {
 		return;
@@ -72,7 +79,18 @@ export async function stopClient(): Promise<void> {
 	const stopping = client;
 	client = undefined;
 
-	await stopping.stop();
+	// A client cannot be stopped while it is starting, so give it a moment.
+	if (stopping.state === State.Starting) {
+		await Promise.race([stopping.start().catch(() => {}), setTimeout(2000)]);
+	}
+
+	try {
+		// Not `stop()`, which would let a client whose server crashed restart
+		// itself alongside its replacement.
+		await stopping.dispose();
+	} catch (error) {
+		getOutputChannel().warn('Failed to stop the language server cleanly', error);
+	}
 }
 
 export async function restartClient(context: ExtensionContext): Promise<void> {
