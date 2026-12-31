@@ -18,8 +18,6 @@
 		"lint": "biome check",
 		"package": "vsce package --no-dependencies",
 		"prepare": "node scripts/copy-grammar.mts",
-		"publish:ovsx": "ovsx publish --no-dependencies",
-		"publish:vsce": "vsce publish --githubBranch main --no-dependencies --allow-package-env-file --allow-package-all-secrets",
 		"start": "npm run build -- --watch",
 		"test": "node scripts/check-migrations.mts",
 		"vscode:prepublish": "node scripts/check-server.mts && npm run build"
